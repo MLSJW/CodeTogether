@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeTogether — совместный редактор кода</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+    <main id="welcomeScreen" class="welcome-screen">
+        <section class="welcome-card">
+            <div class="brand brand-large"><span class="brand-mark">{ }</span><span>CodeTogether</span></div>
+            <p class="lead">Пространство для совместной работы над кодом</p>
+
+            <label for="userName">Ваше имя</label>
+            <input id="userName" type="text" maxlength="24" placeholder="Например, Максим" autocomplete="name">
+
+            <div class="form-divider"></div>
+            <h1>Создать комнату</h1>
+            <label for="roomName">Название проекта</label>
+            <input id="roomName" type="text" maxlength="80" value="Новый проект" placeholder="Название проекта">
+
+            <label for="language">Язык программирования</label>
+            <select id="language">
+                <option value="csharp">C#</option>
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+                <option value="java">Java</option>
+                <option value="html">HTML</option>
+            </select>
+            <button id="createRoomButton" class="button button-primary">Создать комнату</button>
+
+            <div class="form-divider"></div>
+            <h2>Подключиться к комнате</h2>
+            <label for="roomCodeInput">Код приглашения</label>
+            <div class="join-row">
+                <input id="roomCodeInput" type="text" maxlength="8" placeholder="Например, A7K2PQ" autocomplete="off">
+                <button id="joinRoomButton" class="button button-secondary">Войти</button>
+            </div>
+            <p id="welcomeMessage" class="message" role="status"></p>
+            <p class="hint">Комната доступна всем, у кого есть ссылка или код приглашения.</p>
+        </section>
+    </main>
+
+    <main id="editorScreen" class="editor-screen hidden">
+        <header class="topbar">
+            <a class="brand" href="/" id="homeLink"><span class="brand-mark">{ }</span><span>CodeTogether</span></a>
+            <div class="room-heading">
+                <span id="roomTitle">Новый проект</span>
+                <span class="room-code" id="roomCodeLabel">------</span>
+            </div>
+            <div class="topbar-actions">
+                <span id="connectionStatus" class="connection-status"><span class="status-dot"></span>Подключение...</span>
+                <button id="copyLinkButton" class="button button-secondary button-small">Копировать ссылку</button>
+                <button id="leaveButton" class="button button-quiet button-small">Выйти</button>
+            </div>
+        </header>
+
+        <section class="workspace">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <p class="sidebar-label">РАБОЧАЯ ОБЛАСТЬ</p>
+                    <div class="sidebar-item active"><span class="file-icon">{ }</span><span id="fileName">main.cs</span></div>
+                </div>
+                <div class="sidebar-section participants-section">
+                    <p class="sidebar-label">УЧАСТНИКИ <span id="participantCount">0</span></p>
+                    <div id="participantsList" class="participants-list"></div>
+                </div>
+                <div class="sidebar-note">Изменения автоматически сохраняются в комнате.</div>
+            </aside>
+
+            <section class="editor-panel">
+                <div class="editor-toolbar">
+                    <div class="tab"><span class="file-icon">{ }</span><span id="tabFileName">main.cs</span><span class="tab-indicator"></span></div>
+                    <span id="languageLabel" class="language-label">C#</span>
+                </div>
+                <div class="editor-wrap">
+                    <div class="line-numbers" id="lineNumbers">1</div>
+                    <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Редактор программного кода"></textarea>
+                </div>
+                <footer class="editor-footer">
+                    <span>CodeTogether</span>
+                    <span id="saveStatus">Ожидание изменений</span>
+                    <span>UTF-8</span>
+                </footer>
+            </section>
+        </section>
+    </main>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
